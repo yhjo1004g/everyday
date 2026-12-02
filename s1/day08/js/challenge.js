@@ -33,10 +33,12 @@ const count = document.querySelector("#count");
 count.textContent = `총 ${document.querySelectorAll("#books li").length}권`;
 
 bookItems[1].remove();
-count.textContent = `총 ${document.querySelectorAll("").length}권`;
+count.textContent = `총 ${document.querySelectorAll("#books li").length}권`;
 
 const shelf = document.querySelector("#shelf");
 shelf.innerHTML = books
     .filter((b) => b.isNew)
-    .map((b) => `<div class="books">${b.title}</div>`)
+    .map((b) => `<div class="card">${b.title}</div>`)
     .join("");
+
+    
