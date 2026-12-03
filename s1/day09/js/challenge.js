@@ -40,4 +40,33 @@ cards.addEventListener("click", (e) => {
     updatePrice();
 });
 
-minus.addEventListener("click", ())
+minus.disabled = true;
+
+plus.addEventListener("click", () => {
+    qty++;
+    qtyEl.textContent = qty;
+    minus.disabled = false;
+    updatePrice();
+});
+
+minus.addEventListener("click", () => {
+    qty--;
+    qtyEl.textContent = qty;
+    if (qty === 1) minus.disabled = true;
+    updatePrice();
+});
+
+size.addEventListener("change", () => {
+    sizeExtra = Number(size.value);
+    updatePrice();
+});
+
+memo.addEventListener("input", () => {
+    memoText.textContent = `요청 저장: ${memo.value}`;
+});
+
+memo.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+        console.log(`요청 저장: ${memo.value}`);
+    }
+});
