@@ -9,7 +9,7 @@ console.log(Boolean([]));
 const codeInput = document.querySelector("#code-input");
 const lookupMsg = document.querySelector("#lookup-msg");
 
-codeInput.addEventListener("input", (e) => {
+codeInput.addEventListener("input", (c) => {
     const code = e.target.value.trim();
     console.log(`code: "${code}" →`, Boolean(code));
     if (code) {
@@ -74,8 +74,8 @@ function render() {
 
 const toast = document.querySelector("#toast");
 
-courseBody.addEventListener("click", (e) => {
-    const code = e.target.dataset.code;
+courseBody.addEventListener("click", (c) => {
+    const code = c.target.dataset.code;
     if (!code) return;
     const course = courses.find((c) => c.code === code);
     const isFull = course.enrolled >= course.capacity;
