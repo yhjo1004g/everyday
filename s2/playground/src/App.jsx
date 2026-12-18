@@ -1,197 +1,150 @@
 import { useState } from "react";
 
-function Counter() {
-  console.log("Counter 그린다");
-  const [count, setCount] = useState(0);
+function NameInput() {
+  console.log("NameInput 그린다");
+  const [name, setName] = useState("");
 
-  function handleClick() {
-    setCount(count + 1);
+  function handleChange(e) {
+    setName(e.target.value);
   }
 
   return (
     <div>
-      <p>누른 횟수: {count}</p>
-      <button onClick={handleClick}>+1</button>
+      <input value={name} onChange={handleChange} />
+      <p>안녕하세요, {name}님</p>
     </div>
   );
 }
 
-function NameTag() {
-  const [name, setName] = useState("손님");
+function Option() {
+  const [popcorn, setPopcorn] = useState(false);
+  const [time, setTime] = useState("14:00");
 
   return (
     <div>
-      <p>{name}님 반갑습니다</p>
-      <button onClick={() => setName("홍길동")}>홍길동</button>
-      <button onClick={() => setName("김철수")}>김철수</button>
-    </div>
-  );
-}
-
-function Notice() {
-  const [open, setOpen] = useState(false);
-
-  return (
-    <div>
-      <button onClick={() => setOpen(!open)}>
-        {open ? "공지 닫기" : "공지 열기"}
-      </button>
-      {open && <p>내일은 5일차 수업이 있습니다</p>}
-    </div>
-  );
-}
-
-function Order() {
-  const [menu, setMenu] = useState("아메리카노");
-  const [count, setCount] = useState(1);
-  const [hot, setHot] = useState(true);
-
-  return (
-    <div>
+      <label>
+        <input
+          type="checkbox"
+          checked={popcorn}
+          onChange={(e) => setPopcorn(e.target.checked)}
+        />
+        팝콘 추가
+      </label>
+      <select value={time} onChange={(e) => setTime(e.target.value)}>
+        <option>10:00</option>
+        <option>14:00</option>
+        <option>19:00</option>
+      </select>
       <p>
-        {menu} {count}잔 ({hot ? "따뜻하게" : "차갑게"})
+        {time} 상영 예매{popcorn && " (팝콘 추가) "}
       </p>
-      <button onClick={() => setMenu("라떼")}>라떼로</button>
-      <button onClick={() => setCount(count + 1)}>한 잔 더</button>
-      <button onClick={() => setHot(!hot)}>온도 바꾸기</button>
     </div>
   );
 }
 
-const MENU = ["사과", "바나나", "포도"];
-
-function Basket() {
-  console.log("Basket 그린다");
-  const [basket, setBasket] = useState([]);
-
-  function handleAdd(fruit) {
-    if (basket.includes(fruit)) return;
-    setBasket([... basket, fruit]);
-  }
-
-  function handleRemove(fruit) {
-    setBasket(basket.filter((x) => x !== fruit));
-  }
-
-  const count = basket.length;
-
-  return (
-    <div>
-      {MENU.map((f) => (
-        <button key={f} onClick={() => handleAdd(f)}>
-          {f} 담기
-        </button>
-      ))}
-      <p>바구니에 {count}개</p>
-      <ul>
-        {basket.map((f) => (
-          <li key={f}>
-            {f}{" "}
-            <button onClick={() => handleRemove(f)}>빼기</button>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
+function renderCart() {
+  const picked = pickedCourses();
+  cartTotal.textContent = `${sumCredits(picked)} / ${MAX_CREDIT}자`;
 }
 
-function Snapshot () {
-  console.log("Snapshot 그린다");
-  const [count, setCount] = useState(0);
+function SignupForm() {
+  const [form, setForm] = useState({ name: "", email: "" });
+  const [sent, setSent] = useState(false);
 
-  function handlePlus3() {
-    setCount((prev) => prev + 1);
-    setCount((prev) => prev + 1);
-    setCount((prev) => prev + 1);
-    console.log("handlePlus3 안의 count:", count);
+  function handleSubmit(e) {
+    e.preventDefault();
+    setSent(true);
   }
 
   return (
-    <div>
-      <p>count: {count}</p>
-      <button onClick={handlePlus3}>+3</button>
-    </div>
+    <form onSubmit={handleSubmit}>
+      <div>
+        <input
+          placeholder="이름"
+          value={form.name}
+          onChange={(e) => setForm({ ...form, name: e.target.value })}
+        />
+      <input
+          placeholder="이메일"
+          value={form.email}
+          onChange={(e) => setForm({ ...form, email: e.target.value })}
+        />
+      <p>
+        {form.name} ({form.email})
+      </p>
+      </div>
+      <button type="submit">신청</button>
+      {sent && (
+        <p>
+          신청했습니다: {form.name} ({form.email})
+        </p>
+      )}
+    </form>
   );
 }
 
-const users =  [
-  { id: 1, name: "김철수", age: 20 },
-  { id: 2, name: "이영희", age: 21 },
-  { id: 3, name: "박민수", age: 22 },
-];
+function IamIronman() {
+  const [form, setForm] = useState({ name: "", email: "" });
+  const [sent, setSent] = useState(false);
+  const [check, checkCheck] = useState(false);
+  const [formL, setFormL] = useState([]);
+  const [nextId, setNextId] = useState(1);
 
-function Members() {
-  const [selected, setSelected] = useState(null);
-
-  function handleSelect(user) {
-    setSelected(user);
+  function handleHandle(e) {
+    e.preventDefault();
+    setFormL((prev) => [...prev, {...form, id: nextId}]);
+    setNextId((prev) => prev + 1);
+    setSent(true);
   }
 
+  
+
   return (
-    <div>
-      <h2>회원 목록</h2>
-      <UserList
-        users={users}
-        selectedId={selected?.id}
-        onSelect={handleSelect}
-      />
-        <h2>회원 상세</h2>
-      <UserDetail user={selected} />
-    </div>
+    <form onSubmit={handleHandle}>
+      <div>
+        <input
+          placeholder="이름"
+          value={form.name}
+          onChange={(e) => setForm({ ...form, name: e.target.value })}
+        />
+        <input
+          placeholder="이메일"
+          value={form.email}
+          onChange={(e) => setForm({ ...form, email: e.target.value })}
+        />
+        <label>
+          <input 
+            type="checkbox"
+            checked={check}
+            onChange={(e) => checkCheck (e.target.checked)}
+          />
+          공개
+        </label>
+      </div>
+      <button type="submit">등록</button>
+        {sent && (
+          <div>
+            <ul>
+              {formL.map((f) => <li key={f}>
+                {f.name} {f.email} {check ? "(공개)" : "(비공개)"}
+              </li>)}
+            </ul>
+          </div>
+        )}
+    </form>
   );
 }
 
-function UserList({ users, selectedId, onSelect }) {
 
-  return (
-    <ul>
-      {users.map((u) => (
-        <li key={u.id} onClick={() => onSelect(u)}>
-          {u.name}{u.id === selectedId && " (선택)"}
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-function UserDetail({ user }) {
-  if (!user) return <p>회원을 선택하세요</p>;
-
-  return (
-    <p>
-      ID : {user.id} / NAME : {user.name} / AGE : {user.age}
-    </p>
-  );
-}
-
-function likeDislike() {
-  console.log("Counter 누른다");
-  const [count, setCount] = useState(0);
-
-  function mouseClick() {
-    setCount(count + 1);
-  }
-
-  return (
-    <div>
-      <p>누른 횟수: {count}</p>
-      <button onClick={mouseClick}>좋아요</button>
-    </div>
-  );
-}
 
 function App() {
   console.log("App 그린다");
   return (
     <div>
-      <Counter />
-      <NameTag />
-      <Notice />
-      <Order />
-      <Basket />
-      <Snapshot />
-      <Members />
-      <likeDislike />
+      <NameInput/>
+      <Option />
+      <SignupForm />
+      <IamIronman />
     </div>
   );
 }
